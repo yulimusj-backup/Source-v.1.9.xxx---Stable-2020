@@ -69,6 +69,7 @@ Partial Class FrmExportBeginningData
         Me.bgwPO = New System.ComponentModel.BackgroundWorker
         Me.bgwCreditNote = New System.ComponentModel.BackgroundWorker
         Me.bgwDebitNote = New System.ComponentModel.BackgroundWorker
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -524,4 +525,5 @@ Partial Class FrmExportBeginningData
     Friend WithEvents prgBarCreditNote As System.Windows.Forms.ProgressBar
     Friend WithEvents bgwCreditNote As System.ComponentModel.BackgroundWorker
     Friend WithEvents bgwDebitNote As System.ComponentModel.BackgroundWorker
+    Friend WithEvents SaveFileDialog1 As System.Windows.Forms.SaveFileDialog
 End Class

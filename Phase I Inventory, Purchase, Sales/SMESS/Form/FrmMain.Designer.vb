@@ -382,6 +382,7 @@ Partial Class FrmMain
         Me.FrmExportBeginningData1 = New System.Windows.Forms.ToolStripMenuItem
         Me.FrmTransaksiImport_CreditNote1 = New System.Windows.Forms.ToolStripMenuItem
         Me.FrmTransaksiImport_DebitNote1 = New System.Windows.Forms.ToolStripMenuItem
+        Me.FrmTrans_CutOffDBNew1 = New System.Windows.Forms.ToolStripMenuItem
         Me.FrmTransaksiStockInAdj_SetAmount1 = New System.Windows.Forms.ToolStripMenuItem
         Me.CheckForUpdateToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
         Me.FrmMasterCompanyData1 = New System.Windows.Forms.ToolStripMenuItem
@@ -416,7 +417,6 @@ Partial Class FrmMain
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
-        Me.FrmTrans_CutOffDB11 = New System.Windows.Forms.ToolStripMenuItem
         Me.MenuStrip1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -2530,7 +2530,7 @@ Partial Class FrmMain
         '
         'AccountingStartUpSettingToolStripMenuItem
         '
-        Me.AccountingStartUpSettingToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.FrmTransaksiSalesBalanceManual1, Me.FrmTransaksiPurchaseBalanceManual1, Me.FrmTransaksiInventoryBeginingBalance1, Me.FrmImport_PO1, Me.FrmTransaksiBalanceManual_DPPch1, Me.FrmTransaksiPurchaseReturnBalanceManual1, Me.FrmImport_SO1, Me.FrmTransaksiBalanceManual_DPSls1, Me.FrmTransaksiSalesReturnBalanceManual1, Me.FrmExportBeginningData1, Me.FrmTransaksiImport_CreditNote1, Me.FrmTransaksiImport_DebitNote1, Me.FrmTrans_CutOffDB11})
+        Me.AccountingStartUpSettingToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.FrmTransaksiSalesBalanceManual1, Me.FrmTransaksiPurchaseBalanceManual1, Me.FrmTransaksiInventoryBeginingBalance1, Me.FrmImport_PO1, Me.FrmTransaksiBalanceManual_DPPch1, Me.FrmTransaksiPurchaseReturnBalanceManual1, Me.FrmImport_SO1, Me.FrmTransaksiBalanceManual_DPSls1, Me.FrmTransaksiSalesReturnBalanceManual1, Me.FrmExportBeginningData1, Me.FrmTransaksiImport_CreditNote1, Me.FrmTransaksiImport_DebitNote1, Me.FrmTrans_CutOffDBNew1})
         Me.AccountingStartUpSettingToolStripMenuItem.Name = "AccountingStartUpSettingToolStripMenuItem"
         Me.AccountingStartUpSettingToolStripMenuItem.Size = New System.Drawing.Size(292, 22)
         Me.AccountingStartUpSettingToolStripMenuItem.Text = "Accounting Setting"
@@ -2606,6 +2606,12 @@ Partial Class FrmMain
         Me.FrmTransaksiImport_DebitNote1.Name = "FrmTransaksiImport_DebitNote1"
         Me.FrmTransaksiImport_DebitNote1.Size = New System.Drawing.Size(307, 22)
         Me.FrmTransaksiImport_DebitNote1.Text = "Historical Debit Note Balance"
+        '
+        'FrmTrans_CutOffDBNew1
+        '
+        Me.FrmTrans_CutOffDBNew1.Name = "FrmTrans_CutOffDBNew1"
+        Me.FrmTrans_CutOffDBNew1.Size = New System.Drawing.Size(307, 22)
+        Me.FrmTrans_CutOffDBNew1.Text = "Trans Cut Off"
         '
         'FrmTransaksiStockInAdj_SetAmount1
         '
@@ -2806,12 +2812,6 @@ Partial Class FrmMain
         'Timer1
         '
         Me.Timer1.Interval = 120000
-        '
-        'FrmTrans_CutOffDB11
-        '
-        Me.FrmTrans_CutOffDB11.Name = "FrmTrans_CutOffDB11"
-        Me.FrmTrans_CutOffDB11.Size = New System.Drawing.Size(307, 22)
-        Me.FrmTrans_CutOffDB11.Text = "Trans Cut Off"
         '
         'FrmMain
         '
@@ -3228,5 +3228,5 @@ Partial Class FrmMain
     Friend WithEvents FrmTransaksiSalesReturnBalanceManual1 As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents FrmTransaksiImport_CreditNote1 As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents FrmTransaksiImport_DebitNote1 As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents FrmTrans_CutOffDB11 As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents FrmTrans_CutOffDBNew1 As System.Windows.Forms.ToolStripMenuItem
 End Class

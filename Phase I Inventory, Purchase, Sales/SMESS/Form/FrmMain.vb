@@ -5176,6 +5176,12 @@ Public Class FrmMain
         Try
             Me.ObjHakAkses.SetConnectionString(DTA)
 
+            If Me.ObjHakAkses.ApakahSudahAda("FrmTrans_CutOffDBNew", DTA) = False Then
+                Me.ObjHakAkses.Simpan("FrmTrans_CutOffDBNew", "Hak akses untuk melakukan pembagian database menjadi 2 berdasarkan periode tertentu.")
+            Else
+                If vExitImmidiately = True Then Exit Sub
+            End If
+
             If Me.ObjHakAkses.ApakahSudahAda("FrmTransaksiDO_Quick_Otorisasi", DTA) = False Then
                 Me.ObjHakAkses.Simpan("FrmTransaksiDO_Quick_Otorisasi", "Hak untuk membuat delivery order yang dibuat user lain.", "FrmTransaksiDO_Quick", 0)
             Else
@@ -11758,6 +11764,34 @@ Public Class FrmMain
             Next
 
             Dim i As New Purchase_Module.FrmExportBeginningData
+            ' Increment the caption counter.
+            i.UserCode = FrmLogin.UsernameTextBox.Text
+            ' Set the caption to be unique.
+            i.BackColorAll = Core_Module.GetSMESSBackColorAll
+            i.MdiParent = Me
+            i.ShowIcon = False
+            i.Show()
+
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
+        End Try
+    End Sub
+
+    Private Sub FrmTrans_CutOffDBNew1_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles FrmTrans_CutOffDBNew1.Click
+        Try
+            Dim ij As Purchase_Module.FrmTrans_CutOffDBNew
+            Dim j As Windows.Forms.Form
+
+            For Each j In Me.MdiChildren
+                ij = TryCast(j, Purchase_Module.FrmTrans_CutOffDBNew)
+                If IsNothing(ij) = False Then
+                    ij.BringToFront()
+                    ij.Focus()
+                    Exit Sub
+                End If
+            Next
+
+            Dim i As New Purchase_Module.FrmTrans_CutOffDBNew
             ' Increment the caption counter.
             i.UserCode = FrmLogin.UsernameTextBox.Text
             ' Set the caption to be unique.
