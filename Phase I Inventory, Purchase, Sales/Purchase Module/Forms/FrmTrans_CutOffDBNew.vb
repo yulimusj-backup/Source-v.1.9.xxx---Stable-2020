@@ -19,6 +19,7 @@ Public Class FrmTrans_CutOffDBNew
     Dim ObjJurnal As New AccModule.ClsTransaksiJournal
     Dim objSetting As New Core_Module.ClsTransaksiSetting
     Dim objLocation As New Core_Module.clsMasterStorageArea
+    Dim objCustom As New CustomSMESS.ClsTrans_Custom_CutOffDB
 
     Dim FrmBackup As New Core_Module.FrmBackUpData
     Dim FrmRestore As New Core_Module.FrmBackUpData2
@@ -462,7 +463,7 @@ Public Class FrmTrans_CutOffDBNew
             Me.TblListTransfer.Rows.Add(Me.RowIdx, "Monthly Closing", "Transfer Monthly Closing Data", "tbltrans_purchase_closing_item_inadjustment")
             Me.TblListTransfer.Rows.Add(Me.RowIdx, "Monthly Closing", "Transfer Monthly Closing Data", "tbltrans_purchase_closing_item_tipe_adjustment")
 
-            'Me.LoadCutOff_CustomModule()
+            Me.LoadCutOff_CustomModule()
 
             Me.RowAdd()
         Catch ex As Exception
@@ -881,43 +882,44 @@ Public Class FrmTrans_CutOffDBNew
 
     Private Sub LoadCutOff_CustomModule()
         Try
-            Me.RowIdx += 1 '   - user code
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Driver Data", "tbltrans_custom_driver")
-            Me.RowIdx += 1 '   - user code
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Expedition Data", "tbltrans_custom_expedition")
-            Me.RowIdx += 1 '   - user code
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Area Data", "tbltrans_custom_delivery_area")
-            Me.RowIdx += 1 '   - user code
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Order Data", "tbltrans_custom_collection_order")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Order Data", "tbltrans_custom_collection_order_item")
-            Me.RowIdx += 1 '   - user code
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Log Data", "tbltrans_custom_collection_log")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Log Data", "tbltrans_custom_collection_log_item")
-            Me.RowIdx += 1 '   - user code
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Operation Data", "tbltrans_custom_delivery_operation")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Operation Data", "tbltrans_custom_delivery_operation_item")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Operation Data", "tbltrans_custom_delivery_operation_expedition")
-            Me.RowIdx += 1 '   - user code
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Sales Receipt Data", "tbltrans_custom_sales_receipt")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Sales Receipt Data", "tbltrans_custom_sales_receipt_item")
-            Me.RowIdx += 1 '   - user code
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Surat Tagihan Data", "tbltrans_custom_surattagihan")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Surat Tagihan Data", "tbltrans_custom_surattagihan_item")
-            Me.RowIdx += 1 '   - user code
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Loan Appllication Data", "tbltrans_custom_loanapplication")
-            Me.RowIdx += 1 '   - user code
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Unit Cost Data", "tbltrans_custom_unitcost")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Unit Cost Data", "tbltrans_custom_unitcost_item")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Unit Cost Data", "tbltrans_custom_unitcost_data")
             'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Kwitansi Data", "tbltrans_custom_kwitansi")
-            Me.RowIdx += 1 '   - user code
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_customtrans")
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_customreport")
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_custom_identifier")
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_custom_update_bundling")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer User Data", "tbltrans_custom_so_print_option")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer User Data", "tbltrans_custom_stocktakingprep")
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Driver Data", "tbltrans_custom_driver")
+            'Me.RowIdx += 1 '   - user code
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Expedition Data", "tbltrans_custom_expedition")
+            'Me.RowIdx += 1 '   - user code
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Area Data", "tbltrans_custom_delivery_area")
+            'Me.RowIdx += 1 '   - user code
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Order Data", "tbltrans_custom_collection_order")
+            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Order Data", "tbltrans_custom_collection_order_item")
+            'Me.RowIdx += 1 '   - user code
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Log Data", "tbltrans_custom_collection_log")
+            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Log Data", "tbltrans_custom_collection_log_item")
+            'Me.RowIdx += 1 '   - user code
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Operation Data", "tbltrans_custom_delivery_operation")
+            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Operation Data", "tbltrans_custom_delivery_operation_item")
+            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Operation Data", "tbltrans_custom_delivery_operation_expedition")
+            'Me.RowIdx += 1 '   - user code
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Sales Receipt Data", "tbltrans_custom_sales_receipt")
+            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Sales Receipt Data", "tbltrans_custom_sales_receipt_item")
+            'Me.RowIdx += 1 '   - user code
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Surat Tagihan Data", "tbltrans_custom_surattagihan")
+            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Surat Tagihan Data", "tbltrans_custom_surattagihan_item")
+            'Me.RowIdx += 1 '   - user code
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Loan Appllication Data", "tbltrans_custom_loanapplication")
+            'Me.RowIdx += 1 '   - user code
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Unit Cost Data", "tbltrans_custom_unitcost")
+            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Unit Cost Data", "tbltrans_custom_unitcost_item")
+            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Unit Cost Data", "tbltrans_custom_unitcost_data")
+            ''Me.RowIdx += 1 '   - user code
+            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Kwitansi Data", "tbltrans_custom_kwitansi")
+            'Me.RowIdx += 1 '   - user code
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_customtrans")
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_customreport")
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_custom_identifier")
+            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_custom_update_bundling")
+            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer User Data", "tbltrans_custom_so_print_option")
+            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer User Data", "tbltrans_custom_stocktakingprep")
+            CustomSMESS.ClsTrans_Custom_CutOffDB.LoadCutOff(Me.RowIdx, Me.TblListTransfer)
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
         End Try
@@ -1232,7 +1234,8 @@ Public Class FrmTrans_CutOffDBNew
 
         Dim DelRow As Boolean = False
         Dim ListPrimary As New List(Of Double)
-
+        Dim tblCustom As New DseTrans_CutOffDB.ListCustomTransferDataTable
+        Dim rowCustom As DseTrans_CutOffDB.ListCustomTransferRow
         Try
             Me.TblListTransfer.DefaultView.RowFilter = Nothing
             Me.TblListTransfer.DefaultView.RowFilter = "[Module] = 'Custom Module'"
@@ -1303,6 +1306,27 @@ Public Class FrmTrans_CutOffDBNew
                 Me.RowUpdate(Row.Description, Me.StatusOK)
             Next
 
+            Me.objCustom.LoadTransferCustom(tblCustom)
+            If tblCustom.Rows.Count > 0 Then
+                Me.ProgressBar1.Value = 0
+
+                Tbl1 = New DataTable
+                Tbl2 = New DataTable
+                Tbl3 = New DataTable
+                For Each rowCustom In tblCustom.Rows
+                    ListPrimary.Clear()
+                    If String.IsNullOrEmpty(rowCustom.Table2) = False Then
+                        If Me.CutOff_CustomModule_Transfer(rowCustom.Table1, rowCustom.Table2, rowCustom.Table3, Tbl1, Tbl2, Tbl3, ListPrimary, rowCustom.UseListPrimary) = False Then
+                            Return False
+                        End If
+                    Else
+                        If Me.TransferMaster_UsingScript(rowCustom.Table1) = False Then
+                            Return False
+                        End If
+                    End If
+                Next
+            End If
+
             Return True
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Critical, "Error: CutOff_AccountingModule")
@@ -1354,22 +1378,7 @@ Public Class FrmTrans_CutOffDBNew
                     Me.Label1.Text = LblText & " " & ObjCD.DigitGrouping(Math.Round((Me.ProgressBar1.Value / Me.ProgressBar1.Maximum) * 100, 2, _
                     MidpointRounding.AwayFromZero), 2) + "% - Data " + ObjCD.DigitGrouping(Me.ProgressBar1.Value) + " of " + _
                     ObjCD.DigitGrouping(Me.ProgressBar1.Maximum)
-
                     DelRow = False
-                    If Tbl1_name = "tbltrans_custom_collection_log" Then
-                        If row1.Item("Payment Method") = 0 Then
-                            'jika collection order yang di rujuk sudah di hapus maka collection log nya tidak usah di transfer
-                            If ListPrimary.Contains(row1.Item("Primary Collection Order")) = True Then
-                                Tbl2.DefaultView.RowFilter = "[Primary Transaksi] = " & row1.Item("Primary")
-                                For iCO As Integer = Tbl2.DefaultView.Count - 1 To 0 Step -1
-                                    row2 = Tbl2.DefaultView(iCO).Row
-                                    Tbl2.Rows.Remove(row2)
-                                Next
-                                Tbl1.Rows.Remove(row1)
-                                GoTo Back2
-                            End If
-                        End If
-                    End If
 Back1:
                     Tbl2.DefaultView.RowFilter = "[Primary Transaksi] = " & row1.Item("Primary")
                     For i2 As Integer = Tbl2.DefaultView.Count - 1 To 0 Step -1
@@ -1377,28 +1386,13 @@ Back1:
                         If DelRow = True Then
                             Tbl2.Rows.Remove(row2)
                         Else
-                            If Tbl1_name = "tbltrans_custom_delivery_operation" Then
-                                If row2.Item("delivery description") = 0 Or row2.Item("delivery description") = 1 Or _
-                                row2.Item("delivery description") = 2 Then 'Goods, Invoice_Exchange, Collection
-                                    GoTo PrimaryInvoice
-                                ElseIf row2.Item("delivery description") = 4 Then 'Goods_DO_Only
-                                    row2.Item("Primary do") = Me.ObjCutOff_Core.GetPrimaryUpdate(row2.Item("Primary do"), Me.TblPrimary_DO)
-                                    If row2.Item("Primary do") < 0 Then
-                                        DelRow = True
-                                        GoTo back1
-                                    End If
-                                End If
-                            Else
-PrimaryInvoice:
-                                row2.Item("Primary Invoice") = Me.ObjCutOff_Core.GetPrimaryUpdate(row2.Item("Primary Invoice"), Me.TblPrimary_Inv)
-                                If row2.Item("Primary Invoice") < 0 Then
-                                    DelRow = True
-                                    GoTo back1
-                                End If
+                            row2.Item("Primary Invoice") = Me.ObjCutOff_Core.GetPrimaryUpdate(row2.Item("Primary Invoice"), Me.TblPrimary_Inv)
+                            If row2.Item("Primary Invoice") < 0 Then
+                                DelRow = True
+                                GoTo back1
                             End If
                         End If
                     Next
-Back2:
                     If DelRow = True Then
                         If GunakanList = True Then
                             If ListPrimary.Contains(CDbl(row1.Item("Primary"))) = False Then
@@ -1440,6 +1434,9 @@ Back2:
                         Tbl2_T.DefaultView.RowFilter = "[Primary Transaction] = " & row1_T.Item("Primary")
                         If Tbl2_T.DefaultView.Count > 0 Then
                             Tbl2.Merge(Tbl2_T.DefaultView.ToTable)
+                        End If
+                        If Tbl3_Name <> "" Then
+
                         End If
                         Tbl3_T.DefaultView.RowFilter = "[Primary Transaction] = " & row1_T.Item("Primary")
                         If Tbl3_T.DefaultView.Count > 0 Then
