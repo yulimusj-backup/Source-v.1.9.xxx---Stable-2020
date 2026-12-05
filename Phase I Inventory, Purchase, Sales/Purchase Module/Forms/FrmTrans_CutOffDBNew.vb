@@ -454,15 +454,6 @@ Public Class FrmTrans_CutOffDBNew
             Me.LoadCutOff_HRModule()
             Me.LoadCutOff_AccountingModule()
 
-            'Load Monthly Closing
-            Me.RowIdx += 1
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Monthly Closing", "Transfer Monthly Closing Data", "tbltrans_purchase_closing")
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Monthly Closing", "Transfer Monthly Closing Data", "tbltrans_purchase_closing_item")
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Monthly Closing", "Transfer Monthly Closing Data", "tbltrans_purchase_closing_item_akun")
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Monthly Closing", "Transfer Monthly Closing Data", "tbltrans_purchase_closing_item_detail")
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Monthly Closing", "Transfer Monthly Closing Data", "tbltrans_purchase_closing_item_inadjustment")
-            Me.TblListTransfer.Rows.Add(Me.RowIdx, "Monthly Closing", "Transfer Monthly Closing Data", "tbltrans_purchase_closing_item_tipe_adjustment")
-
             Me.LoadCutOff_CustomModule()
 
             Me.RowAdd()
@@ -882,43 +873,6 @@ Public Class FrmTrans_CutOffDBNew
 
     Private Sub LoadCutOff_CustomModule()
         Try
-            'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Driver Data", "tbltrans_custom_driver")
-            'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Expedition Data", "tbltrans_custom_expedition")
-            'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Area Data", "tbltrans_custom_delivery_area")
-            'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Order Data", "tbltrans_custom_collection_order")
-            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Order Data", "tbltrans_custom_collection_order_item")
-            'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Log Data", "tbltrans_custom_collection_log")
-            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Collection Log Data", "tbltrans_custom_collection_log_item")
-            'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Operation Data", "tbltrans_custom_delivery_operation")
-            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Operation Data", "tbltrans_custom_delivery_operation_item")
-            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Delivery Operation Data", "tbltrans_custom_delivery_operation_expedition")
-            'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Sales Receipt Data", "tbltrans_custom_sales_receipt")
-            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Sales Receipt Data", "tbltrans_custom_sales_receipt_item")
-            'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Surat Tagihan Data", "tbltrans_custom_surattagihan")
-            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Surat Tagihan Data", "tbltrans_custom_surattagihan_item")
-            'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Loan Appllication Data", "tbltrans_custom_loanapplication")
-            'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Unit Cost Data", "tbltrans_custom_unitcost")
-            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Unit Cost Data", "tbltrans_custom_unitcost_item")
-            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Unit Cost Data", "tbltrans_custom_unitcost_data")
-            ''Me.RowIdx += 1 '   - user code
-            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Kwitansi Data", "tbltrans_custom_kwitansi")
-            'Me.RowIdx += 1 '   - user code
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_customtrans")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_customreport")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_custom_identifier")
-            'Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer Custom Setting Data", "tbltrans_custom_update_bundling")
-            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer User Data", "tbltrans_custom_so_print_option")
-            ''Me.TblListTransfer.Rows.Add(Me.RowIdx, "Custom Module", "Transfer User Data", "tbltrans_custom_stocktakingprep")
             CustomSMESS.ClsTrans_Custom_CutOffDB.LoadCutOff(Me.RowIdx, Me.TblListTransfer)
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
@@ -954,14 +908,6 @@ Public Class FrmTrans_CutOffDBNew
             If Me.CutOff_AccountingModule() = False Then
                 Return False
             End If
-
-            'tambahan kerjaan
-            '1. closing inventory
-            If Me.TransferMonthlyClosing() = False Then
-                Return False
-            End If
-            ''2. revaluasi
-            ''3. journal locking
 
             'cut off custom
             If Me.CutOff_CustomModule() = False Then

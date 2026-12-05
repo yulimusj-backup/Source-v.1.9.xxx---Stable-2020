@@ -45,7 +45,7 @@ Public Class ClsMonthlyClosing01
 
             'get primary closing target
             vLbl.Text = "Preparing for first closing data modification..."
-            PrimaryClosingTarget = DTAHeaderTarget.ScalarQuery_GetPrimaryTransaksi2(Me.ClosingPeriod).Value
+            PrimaryClosingTarget = DTAHeaderTarget.ScalarQuery_GetPrimaryTransaksi_MaxPeriode(Me.ClosingPeriod).Value
 
             'update primary jurnal
             DTAHeaderTarget.UpdateQuery_SetPrimaryJurnalMinus(PrimaryClosingTarget)
