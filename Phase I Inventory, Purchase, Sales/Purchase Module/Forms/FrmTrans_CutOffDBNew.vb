@@ -129,7 +129,7 @@ Public Class FrmTrans_CutOffDBNew
             'Me.LinkLabel1.Visible = False
             Me.LinkLabel1.Text = Me.status_status & " | " & Core_Module.GetDBName
             Me.TxtDB.Text = Core_Module.GetDBName
-
+            Me.txtDBTarget.Text = Me.Temporary_DB
             Me.Label1.Text = ""
             Me.ProgressBar1.Value = 0
             Me.ProgressBar1.Visible = False
@@ -930,8 +930,8 @@ Public Class FrmTrans_CutOffDBNew
         'Me.GetTblPrimaryUpdate()   
 
         Try
-            'karena saat restructure auto increment primary tidak mulai dari 1
-            'maka terlebih dahulu di truncate
+            ''karena saat restructure auto increment primary tidak mulai dari 1
+            ''maka terlebih dahulu di truncate
             Me.TruncateAllTable()
 
             'urutan proses
@@ -963,10 +963,10 @@ Public Class FrmTrans_CutOffDBNew
             ''2. revaluasi
             ''3. journal locking
 
-            ''cut off custom
-            'If Me.CutOff_CustomModule() = False Then
-            '    Return False
-            'End If
+            'cut off custom
+            If Me.CutOff_CustomModule() = False Then
+                Return False
+            End If
 
             'review ulang semuanya
             '1. semua laporan database target dan sumber harus sama
@@ -1240,80 +1240,82 @@ Public Class FrmTrans_CutOffDBNew
             Me.TblListTransfer.DefaultView.RowFilter = Nothing
             Me.TblListTransfer.DefaultView.RowFilter = "[Module] = 'Custom Module'"
             Tbl.Merge(Me.TblListTransfer.DefaultView.ToTable)
-            For Each Row In Tbl.Rows
-                Me.RowUpdate(Row.Description, Me.StatusOnProses)
-                Me.TblListTransfer.DefaultView.RowFilter = Nothing
-                Me.TblListTransfer.DefaultView.RowFilter = "[Tabel Name] = '" & Row.Tabel_Name & "'"
-                If Me.TblListTransfer.DefaultView.Count > 0 Then
-                    Me.RowListTransfer = Me.TblListTransfer.DefaultView(0).Row
+            'For Each Row In Tbl.Rows
+            '    Me.RowUpdate(Row.Description, Me.StatusOnProses)
+            '    Me.TblListTransfer.DefaultView.RowFilter = Nothing
+            '    Me.TblListTransfer.DefaultView.RowFilter = "[Tabel Name] = '" & Row.Tabel_Name & "'"
+            '    If Me.TblListTransfer.DefaultView.Count > 0 Then
+            '        Me.RowListTransfer = Me.TblListTransfer.DefaultView(0).Row
+            '        Me.ProgressBar1.Value = 0
+
+            '        Tbl1 = New DataTable
+            '        Tbl2 = New DataTable
+            '        Tbl3 = New DataTable
+
+            '        Me.Label1.Text = Me.RowListTransfer.Description & " "
+
+            '        If Me.RowListTransfer.Description = "Transfer Custom Collection Order Data" Then
+            '            ListPrimary.Clear()
+
+            '            If Me.CutOff_CustomModule_Transfer("tbltrans_custom_collection_order", "tbltrans_custom_collection_order_item", _
+            '            "", Tbl1, Tbl2, Tbl3, ListPrimary, True) = False Then
+            '                Return False
+            '            End If
+            '        ElseIf Me.RowListTransfer.Description = "Transfer Custom Collection Log Data" Then
+            '            If Me.CutOff_CustomModule_Transfer("tbltrans_custom_collection_log", "tbltrans_custom_collection_log_item", _
+            '            "", Tbl1, Tbl2, Tbl3, ListPrimary) = False Then
+            '                Return False
+            '            End If
+            '        ElseIf Me.RowListTransfer.Description = "Transfer Custom Delivery Operation Data" Then
+            '            ListPrimary.Clear()
+
+            '            If Me.CutOff_CustomModule_Transfer("tbltrans_custom_delivery_operation", "tbltrans_custom_delivery_operation_item", _
+            '            "tbltrans_custom_delivery_operation_expedition", Tbl1, Tbl2, Tbl3, ListPrimary) = False Then
+            '                Return False
+            '            End If
+            '        ElseIf Me.RowListTransfer.Description = "Transfer Custom Sales Receipt Data" Then
+            '            ListPrimary.Clear()
+
+            '            If Me.CutOff_CustomModule_Transfer("tbltrans_custom_sales_receipt", "tbltrans_custom_sales_receipt_item", _
+            '            "", Tbl1, Tbl2, Tbl3) = False Then
+            '                Return False
+            '            End If
+            '        ElseIf Me.RowListTransfer.Description = "Transfer Custom Surat Tagihan Data" Then
+            '            ListPrimary.Clear()
+
+            '            If Me.CutOff_CustomModule_Transfer("tbltrans_custom_surattagihan", "tbltrans_custom_surattagihan_item", _
+            '            "", Tbl1, Tbl2, Tbl3) = False Then
+            '                Return False
+            '            End If
+            '        ElseIf Me.RowListTransfer.Description = "Transfer Custom Unit Cost Data" Then
+            '            ListPrimary.Clear()
+            '            If Me.CutOff_CustomModule_Transfer("tbltrans_custom_unitcost", "tbltrans_custom_unitcost_item", _
+            '            "tbltrans_custom_unitcost_data", Tbl1, Tbl2, Tbl3) = False Then
+            '                Return False
+            '            End If
+            '        Else
+            '            If Me.TransferMaster_UsingScript(Me.RowListTransfer.Tabel_Name) = False Then
+            '                Return False
+            '            End If
+            '        End If
+
+            '        Tbl1.Dispose()
+            '        Tbl2.Dispose()
+            '        Tbl3.Dispose()
+            '    End If
+            '    Me.RowUpdate(Row.Description, Me.StatusOK)
+            'Next
+
+            Me.objCustom.LoadTransferCustom(tblCustom)
+            If tblCustom.Rows.Count > 0 Then
+                For Each rowCustom In tblCustom.Rows
                     Me.ProgressBar1.Value = 0
+                    Me.RowUpdate(rowCustom.Description, Me.StatusOnProses)
+                    Me.Label1.Text = rowCustom.Description & " "
 
                     Tbl1 = New DataTable
                     Tbl2 = New DataTable
                     Tbl3 = New DataTable
-
-                    Me.Label1.Text = Me.RowListTransfer.Description & " "
-
-                    If Me.RowListTransfer.Description = "Transfer Custom Collection Order Data" Then
-                        ListPrimary.Clear()
-
-                        If Me.CutOff_CustomModule_Transfer("tbltrans_custom_collection_order", "tbltrans_custom_collection_order_item", _
-                        "", Tbl1, Tbl2, Tbl3, ListPrimary, True) = False Then
-                            Return False
-                        End If
-                    ElseIf Me.RowListTransfer.Description = "Transfer Custom Collection Log Data" Then
-                        If Me.CutOff_CustomModule_Transfer("tbltrans_custom_collection_log", "tbltrans_custom_collection_log_item", _
-                        "", Tbl1, Tbl2, Tbl3, ListPrimary) = False Then
-                            Return False
-                        End If
-                    ElseIf Me.RowListTransfer.Description = "Transfer Custom Delivery Operation Data" Then
-                        ListPrimary.Clear()
-
-                        If Me.CutOff_CustomModule_Transfer("tbltrans_custom_delivery_operation", "tbltrans_custom_delivery_operation_item", _
-                        "tbltrans_custom_delivery_operation_expedition", Tbl1, Tbl2, Tbl3, ListPrimary) = False Then
-                            Return False
-                        End If
-                    ElseIf Me.RowListTransfer.Description = "Transfer Custom Sales Receipt Data" Then
-                        ListPrimary.Clear()
-
-                        If Me.CutOff_CustomModule_Transfer("tbltrans_custom_sales_receipt", "tbltrans_custom_sales_receipt_item", _
-                        "", Tbl1, Tbl2, Tbl3) = False Then
-                            Return False
-                        End If
-                    ElseIf Me.RowListTransfer.Description = "Transfer Custom Surat Tagihan Data" Then
-                        ListPrimary.Clear()
-
-                        If Me.CutOff_CustomModule_Transfer("tbltrans_custom_surattagihan", "tbltrans_custom_surattagihan_item", _
-                        "", Tbl1, Tbl2, Tbl3) = False Then
-                            Return False
-                        End If
-                    ElseIf Me.RowListTransfer.Description = "Transfer Custom Unit Cost Data" Then
-                        ListPrimary.Clear()
-                        If Me.CutOff_CustomModule_Transfer("tbltrans_custom_unitcost", "tbltrans_custom_unitcost_item", _
-                        "tbltrans_custom_unitcost_data", Tbl1, Tbl2, Tbl3) = False Then
-                            Return False
-                        End If
-                    Else
-                        If Me.TransferMaster_UsingScript(Me.RowListTransfer.Tabel_Name) = False Then
-                            Return False
-                        End If
-                    End If
-
-                    Tbl1.Dispose()
-                    Tbl2.Dispose()
-                    Tbl3.Dispose()
-                End If
-                Me.RowUpdate(Row.Description, Me.StatusOK)
-            Next
-
-            Me.objCustom.LoadTransferCustom(tblCustom)
-            If tblCustom.Rows.Count > 0 Then
-                Me.ProgressBar1.Value = 0
-
-                Tbl1 = New DataTable
-                Tbl2 = New DataTable
-                Tbl3 = New DataTable
-                For Each rowCustom In tblCustom.Rows
                     ListPrimary.Clear()
                     If String.IsNullOrEmpty(rowCustom.Table2) = False Then
                         If Me.CutOff_CustomModule_Transfer(rowCustom.Table1, rowCustom.Table2, rowCustom.Table3, Tbl1, Tbl2, Tbl3, ListPrimary, rowCustom.UseListPrimary) = False Then
@@ -1324,12 +1326,13 @@ Public Class FrmTrans_CutOffDBNew
                             Return False
                         End If
                     End If
+                    Me.RowUpdate(rowCustom.Description, Me.StatusOK)
                 Next
             End If
 
             Return True
         Catch ex As Exception
-            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error: CutOff_AccountingModule")
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error: CutOff_CustomModule")
             Return False
         Finally
             Tbl.Dispose()
@@ -4326,6 +4329,9 @@ DeleteItemDel:
         Try
             DtaSO.Connection.ConnectionString = Me.TargetConstring
             DtaSO.Fill_All(TblSO)
+
+
+            Me.RowUpdate("Set Sales Order Balance", Me.StatusOnProses)
             Me.ProgressBar1.Value = 0
             Me.ProgressBar1.Maximum = TblSO.Count
             For Each rowSO In TblSO.Rows
@@ -4338,7 +4344,7 @@ DeleteItemDel:
                 End With
             Next
 
-
+            Me.RowUpdate("Set Sales Order Balance", Me.StatusOK)
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
         Finally
@@ -6264,7 +6270,7 @@ SalesBalanceReturnManual2:
     Dim status_status As String = "default"
     Private Sub LinkLabel1_LinkClicked(ByVal sender As System.Object, ByVal e As System.Windows.Forms.LinkLabelLinkClickedEventArgs) Handles LinkLabel1.LinkClicked
         Try
-            Me.Temporary_DB = Me.TxtDB.Text & "_temporary"
+            Me.Temporary_DB = Me.txtDBTarget.Text
 
             Core_Module.SetConstring(Me.TargetConstring)
             If Me.status_status <> "default" Then
@@ -6283,6 +6289,26 @@ SalesBalanceReturnManual2:
 
             Me.LinkLabel1.Text = Me.status_status & " | " & Core_Module.GetDBName
 
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
+        End Try
+    End Sub
+
+    Dim DummyDBTarget As String = ""
+    Private Sub txtDBTarget_Enter(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtDBTarget.Enter
+        Try
+            DummyDBTarget = Me.txtDBTarget.Text
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
+        End Try
+    End Sub
+
+    Private Sub txtDBTarget_Leave(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtDBTarget.Leave
+        Try
+            If Me.txtDBTarget.Text <> Me.DummyDBTarget Then
+                Me.Temporary_DB = Me.txtDBTarget.Text
+                Me.TargetConstring = TargetConstring.Replace(DummyDBTarget, Temporary_DB)
+            End If
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
         End Try

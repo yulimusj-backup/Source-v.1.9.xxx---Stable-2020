@@ -38,6 +38,9 @@ Partial Class FrmTrans_CutOffDBNew
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog
         Me.LinkLabel1 = New System.Windows.Forms.LinkLabel
         Me.TxtDB = New System.Windows.Forms.TextBox
+        Me.txtDBTarget = New System.Windows.Forms.TextBox
+        Me.Label2 = New System.Windows.Forms.Label
+        Me.Label3 = New System.Windows.Forms.Label
         CType(Me.dgvProgress, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -45,10 +48,10 @@ Partial Class FrmTrans_CutOffDBNew
         '
         Me.ProgressBar1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
                     Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.ProgressBar1.Location = New System.Drawing.Point(9, 470)
+        Me.ProgressBar1.Location = New System.Drawing.Point(9, 525)
         Me.ProgressBar1.Margin = New System.Windows.Forms.Padding(2)
         Me.ProgressBar1.Name = "ProgressBar1"
-        Me.ProgressBar1.Size = New System.Drawing.Size(459, 19)
+        Me.ProgressBar1.Size = New System.Drawing.Size(554, 19)
         Me.ProgressBar1.TabIndex = 1
         '
         'dgvProgress
@@ -69,7 +72,7 @@ Partial Class FrmTrans_CutOffDBNew
         Me.dgvProgress.ReadOnly = True
         Me.dgvProgress.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing
         Me.dgvProgress.RowTemplate.Height = 24
-        Me.dgvProgress.Size = New System.Drawing.Size(520, 431)
+        Me.dgvProgress.Size = New System.Drawing.Size(615, 486)
         Me.dgvProgress.TabIndex = 2
         '
         'ColNo
@@ -107,7 +110,7 @@ Partial Class FrmTrans_CutOffDBNew
         'btnStartCancel
         '
         Me.btnStartCancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnStartCancel.Location = New System.Drawing.Point(472, 470)
+        Me.btnStartCancel.Location = New System.Drawing.Point(567, 525)
         Me.btnStartCancel.Margin = New System.Windows.Forms.Padding(2)
         Me.btnStartCancel.Name = "btnStartCancel"
         Me.btnStartCancel.Size = New System.Drawing.Size(56, 19)
@@ -119,7 +122,7 @@ Partial Class FrmTrans_CutOffDBNew
         '
         Me.btnClose.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btnClose.Location = New System.Drawing.Point(472, 492)
+        Me.btnClose.Location = New System.Drawing.Point(567, 547)
         Me.btnClose.Margin = New System.Windows.Forms.Padding(2)
         Me.btnClose.Name = "btnClose"
         Me.btnClose.Size = New System.Drawing.Size(56, 19)
@@ -131,7 +134,7 @@ Partial Class FrmTrans_CutOffDBNew
         '
         Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(9, 494)
+        Me.Label1.Location = New System.Drawing.Point(9, 549)
         Me.Label1.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(0, 13)
@@ -181,21 +184,55 @@ Partial Class FrmTrans_CutOffDBNew
         Me.LinkLabel1.TabIndex = 10
         Me.LinkLabel1.TabStop = True
         Me.LinkLabel1.Text = "LinkLabel1"
+        Me.LinkLabel1.Visible = False
         '
         'TxtDB
         '
-        Me.TxtDB.Location = New System.Drawing.Point(168, 8)
+        Me.TxtDB.Location = New System.Drawing.Point(231, 8)
         Me.TxtDB.Name = "TxtDB"
-        Me.TxtDB.Size = New System.Drawing.Size(100, 20)
+        Me.TxtDB.Size = New System.Drawing.Size(156, 20)
         Me.TxtDB.TabIndex = 11
         Me.TxtDB.Text = "smess_iii"
         '
-        'FrmTrans_CutOffDB
+        'txtDBTarget
+        '
+        Me.txtDBTarget.Location = New System.Drawing.Point(453, 8)
+        Me.txtDBTarget.Name = "txtDBTarget"
+        Me.txtDBTarget.Size = New System.Drawing.Size(170, 20)
+        Me.txtDBTarget.TabIndex = 12
+        Me.txtDBTarget.Text = "smess_iii"
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Location = New System.Drawing.Point(167, 13)
+        Me.Label2.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(59, 13)
+        Me.Label2.TabIndex = 13
+        Me.Label2.Tag = ""
+        Me.Label2.Text = "DB Source"
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Location = New System.Drawing.Point(392, 11)
+        Me.Label3.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(56, 13)
+        Me.Label3.TabIndex = 14
+        Me.Label3.Tag = ""
+        Me.Label3.Text = "DB Target"
+        '
+        'FrmTrans_CutOffDBNew
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.CancelButton = Me.btnClose
-        Me.ClientSize = New System.Drawing.Size(535, 514)
+        Me.ClientSize = New System.Drawing.Size(630, 569)
+        Me.Controls.Add(Me.Label3)
+        Me.Controls.Add(Me.Label2)
+        Me.Controls.Add(Me.txtDBTarget)
         Me.Controls.Add(Me.TxtDB)
         Me.Controls.Add(Me.LinkLabel1)
         Me.Controls.Add(Me.dtpCutOffPeriod)
@@ -206,8 +243,8 @@ Partial Class FrmTrans_CutOffDBNew
         Me.Controls.Add(Me.dgvProgress)
         Me.Controls.Add(Me.ProgressBar1)
         Me.Margin = New System.Windows.Forms.Padding(2)
-        Me.MinimumSize = New System.Drawing.Size(464, 335)
-        Me.Name = "FrmTrans_CutOffDB"
+        Me.MinimumSize = New System.Drawing.Size(638, 600)
+        Me.Name = "FrmTrans_CutOffDBNew"
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
@@ -233,4 +270,7 @@ Partial Class FrmTrans_CutOffDBNew
     Friend WithEvents OpenFileDialog1 As System.Windows.Forms.OpenFileDialog
     Friend WithEvents LinkLabel1 As System.Windows.Forms.LinkLabel
     Friend WithEvents TxtDB As System.Windows.Forms.TextBox
+    Friend WithEvents txtDBTarget As System.Windows.Forms.TextBox
+    Friend WithEvents Label2 As System.Windows.Forms.Label
+    Friend WithEvents Label3 As System.Windows.Forms.Label
 End Class
