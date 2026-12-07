@@ -206,7 +206,7 @@ FROM            tbltrans_booking_inv</CommandText>
               <Mapping SourceColumn="Valid Until" DataSetColumn="Valid Until" />
             </Mappings>
             <Sources>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="DeleteQuery_BookingTanpaItem" Modifier="Public" Name="DeleteQuery_BookingTanpaItem" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy2" UserSourceName="DeleteQuery_BookingTanpaItem">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectName="" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="DeleteQuery_BookingTanpaItem" Modifier="Public" Name="DeleteQuery_BookingTanpaItem" QueryType="NoData" ScalarCallRetval="System.Object, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy" UserSourceName="DeleteQuery_BookingTanpaItem">
                 <DeleteCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>DELETE FROM tbltrans_booking_inv
@@ -239,7 +239,7 @@ WHERE        (tbltrans_booking_inv.`Primary SO` = @PrimarySO) AND (tbltrans_book
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJmlByPrimarySO" Modifier="Public" Name="ScalarQuery_GetJmlByPrimarySO" QueryType="Scalar" ScalarCallRetval="System.Int64, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy" UserSourceName="ScalarQuery_GetJmlByPrimarySO">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJmlByPrimarySO" Modifier="Public" Name="ScalarQuery_GetJmlByPrimarySO" QueryType="Scalar" ScalarCallRetval="System.Int64, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy1" UserSourceName="ScalarQuery_GetJmlByPrimarySO">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        IFNULL(COUNT(`Primary`), 0) AS jml
@@ -252,7 +252,7 @@ WHERE        (`Primary SO` = @PrimarySO)</CommandText>
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJmlBySO_n_Product" Modifier="Public" Name="ScalarQuery_GetJmlBySO_n_Product" QueryType="Scalar" ScalarCallRetval="System.Int64, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy1" UserSourceName="ScalarQuery_GetJmlBySO_n_Product">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJmlBySO_n_Product" Modifier="Public" Name="ScalarQuery_GetJmlBySO_n_Product" QueryType="Scalar" ScalarCallRetval="System.Int64, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy2" UserSourceName="ScalarQuery_GetJmlBySO_n_Product">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        IFNULL(COUNT(tbltrans_booking_inv.`Primary`), 0) AS jml
@@ -1303,7 +1303,7 @@ GROUP BY tblmaster_product.`Product Code`, tbltrans_so.`No Transaksi`, tbltrans_
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="FillBy_PrimarySO" GenerateMethods="Fill" GenerateShortCommands="True" GeneratorSourceName="FillBy_PrimarySO" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy10" UserSourceName="FillBy_PrimarySO">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="FillBy_PrimarySO" GenerateMethods="Fill" GenerateShortCommands="True" GeneratorSourceName="FillBy_PrimarySO" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy" UserSourceName="FillBy_PrimarySO">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        tblmaster_product.`Product Code`, tbltrans_so.`No Transaksi` AS `So No`, tbltrans_booking_inv.`No Transaksi` AS `No Booking`, tbltrans_booking_inv.`Date`, tbltrans_booking_inv.`Primary SO`, 
@@ -1326,7 +1326,7 @@ GROUP BY tblmaster_product.`Product Code`, tbltrans_so.`No Transaksi`, tbltrans_
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="FillBy_PrimarySO_Product" GenerateMethods="Fill" GenerateShortCommands="True" GeneratorSourceName="FillBy_PrimarySO_Product" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy9" UserSourceName="FillBy_PrimarySO_Product">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="FillBy_PrimarySO_Product" GenerateMethods="Fill" GenerateShortCommands="True" GeneratorSourceName="FillBy_PrimarySO_Product" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy1" UserSourceName="FillBy_PrimarySO_Product">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        tblmaster_product.`Product Code`, tbltrans_so.`No Transaksi` AS `So No`, tbltrans_booking_inv.`No Transaksi` AS `No Booking`, tbltrans_booking_inv.`Date`, tbltrans_booking_inv.`Primary SO`, 
@@ -1378,7 +1378,7 @@ GROUP BY tblmaster_product.`Product Code`, tbltrans_so.`No Transaksi`, tbltrans_
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml" Modifier="Public" Name="ScalarQuery_GetJml" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy" UserSourceName="ScalarQuery_GetJml">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml" Modifier="Public" Name="ScalarQuery_GetJml" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy2" UserSourceName="ScalarQuery_GetJml">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        SUM(tbltrans_booking_invitem.Qty) AS Expr1
@@ -1399,7 +1399,7 @@ WHERE        (tbltrans_booking_inv.`Primary SO` = @PrimarySO) AND (tbltrans_book
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml1" Modifier="Public" Name="ScalarQuery_GetJml1" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy1" UserSourceName="ScalarQuery_GetJml1">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml1" Modifier="Public" Name="ScalarQuery_GetJml1" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy3" UserSourceName="ScalarQuery_GetJml1">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        IFNULL(SUM(tbltrans_booking_invitem.Qty), 0) AS Jml
@@ -1423,7 +1423,7 @@ WHERE        (tbltrans_booking_invitem.`Primary Product` = @PrimaryProduct) AND 
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml2" Modifier="Public" Name="ScalarQuery_GetJml2" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy2" UserSourceName="ScalarQuery_GetJml2">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml2" Modifier="Public" Name="ScalarQuery_GetJml2" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy4" UserSourceName="ScalarQuery_GetJml2">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        IFNULL(SUM(tbltrans_booking_invitem.Qty), 0) AS Jml
@@ -1444,7 +1444,7 @@ WHERE        (tbltrans_booking_invitem.`Primary Product` = @PrimaryProduct) AND 
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml4_Default" Modifier="Public" Name="ScalarQuery_GetJml4_Default" QueryType="Scalar" ScalarCallRetval="System.Decimal, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy3" UserSourceName="ScalarQuery_GetJml4_Default">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml4_Default" Modifier="Public" Name="ScalarQuery_GetJml4_Default" QueryType="Scalar" ScalarCallRetval="System.Decimal, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy5" UserSourceName="ScalarQuery_GetJml4_Default">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        IFNULL(SUM(tbltrans_booking_invitem.Qty), 0) AS Expr1
@@ -1461,7 +1461,7 @@ WHERE        (tbltrans_booking_inv.`Primary SO` = @PrimarySO) AND (tbltrans_book
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml4_Multi" Modifier="Public" Name="ScalarQuery_GetJml4_Multi" QueryType="Scalar" ScalarCallRetval="System.Decimal, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy4" UserSourceName="ScalarQuery_GetJml4_Multi">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml4_Multi" Modifier="Public" Name="ScalarQuery_GetJml4_Multi" QueryType="Scalar" ScalarCallRetval="System.Decimal, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy6" UserSourceName="ScalarQuery_GetJml4_Multi">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        IFNULL(SUM(tbltrans_booking_invitem.`Qty Multi`), 0) AS Expr1
@@ -1478,7 +1478,7 @@ WHERE        (tbltrans_booking_inv.`Primary SO` = @PrimarySO) AND (tbltrans_book
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml5" Modifier="Public" Name="ScalarQuery_GetJml5" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy5" UserSourceName="ScalarQuery_GetJml5">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml5" Modifier="Public" Name="ScalarQuery_GetJml5" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy7" UserSourceName="ScalarQuery_GetJml5">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        IFNULL(SUM(tbltrans_booking_invitem.Qty), 0) AS Jml
@@ -1499,7 +1499,7 @@ WHERE        (tbltrans_booking_invitem.`Primary Product` = @PrimaryProduct) AND 
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml6" Modifier="Public" Name="ScalarQuery_GetJml6" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy6" UserSourceName="ScalarQuery_GetJml6">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQuery_GetJml6" Modifier="Public" Name="ScalarQuery_GetJml6" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy8" UserSourceName="ScalarQuery_GetJml6">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        IFNULL(SUM(tbltrans_booking_invitem.Qty), 0) AS Jml
@@ -1523,7 +1523,7 @@ WHERE        (tbltrans_booking_invitem.`Primary Product` = @PrimaryProduct) AND 
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorGetMethodName="GetDataBy1" GeneratorSourceName="ScalarQuery_getJmlByPrimaryBookingPrimaryProductBatchNoSecQty" Modifier="Public" Name="ScalarQuery_getJmlByPrimaryBookingPrimaryProductBatchNoSecQty" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy7" UserSourceName="ScalarQuery_getJmlByPrimaryBookingPrimaryProductBatchNoSecQty">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorGetMethodName="GetDataBy1" GeneratorSourceName="ScalarQuery_getJmlByPrimaryBookingPrimaryProductBatchNoSecQty" Modifier="Public" Name="ScalarQuery_getJmlByPrimaryBookingPrimaryProductBatchNoSecQty" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy9" UserSourceName="ScalarQuery_getJmlByPrimaryBookingPrimaryProductBatchNoSecQty">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        SUM(tbltrans_booking_invitem.Qty) AS Expr1
@@ -1546,7 +1546,7 @@ WHERE        (tbltrans_booking_inv.`Primary` = @PrimaryBooking) AND (tbltrans_bo
                   </DbCommand>
                 </SelectCommand>
               </DbSource>
-              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQueryGetJml3" Modifier="Public" Name="ScalarQueryGetJml3" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy8" UserSourceName="ScalarQueryGetJml3">
+              <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectType="Unknown" GenerateShortCommands="True" GeneratorSourceName="ScalarQueryGetJml3" Modifier="Public" Name="ScalarQueryGetJml3" QueryType="Scalar" ScalarCallRetval="System.Double, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy10" UserSourceName="ScalarQueryGetJml3">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
                     <CommandText>SELECT        IFNULL(SUM(tbltrans_booking_invitem.Qty), 0) AS Jml
@@ -2120,12 +2120,11 @@ FROM            tbltrans_bookinginv_item_view</CommandText>
               <DbSource ConnectionRef="core_dbConnectionString (MySettings)" DbObjectName="tbltrans_bookinginv_item_view" DbObjectType="View" FillMethodModifier="Public" FillMethodName="FillBy_PrimaryProduct" GenerateMethods="Both" GenerateShortCommands="True" GeneratorGetMethodName="GetDataBy_PrimaryProduct" GeneratorSourceName="FillBy_PrimaryProduct" GetMethodModifier="Public" GetMethodName="GetDataBy_PrimaryProduct" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="True" UserGetMethodName="GetDataBy_PrimaryProduct" UserSourceName="FillBy_PrimaryProduct">
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="True">
-                    <CommandText>SELECT        `Batch No`, `Booked By`, `Booking Date`, `Booking No`, Description, `Expiry Date`, `SO Number`, `Product Code`, Qty, `Sec Qty`, `Sec Unit`, Specification, 
-                         `Unit Code`
+                    <CommandText>SELECT        `Booking No`, `Booking Date`, `Booked By`, `SO Number`, `Product Code`, Specification, Description, Qty, `Unit Code`, `Sec Qty`, `Sec Unit`, `Batch No`, `Expiry Date`
 FROM            tbltrans_bookinginv_item_view
 WHERE        (`Primary Product` = @PrimaryProduct)</CommandText>
                     <Parameters>
-                      <Parameter AllowDbNull="False" AutogeneratedName="PrimaryProduct" ColumnName="Primary Product" DataSourceName="tbltrans_bookinginv_item_view" DataTypeServer="double(15,0)" DbType="Decimal" Direction="Input" ParameterName="@PrimaryProduct" Precision="15" ProviderType="Double" Scale="0" Size="0" SourceColumn="Primary Product" SourceColumnNullMapping="False" SourceVersion="Current">
+                      <Parameter AllowDbNull="False" AutogeneratedName="PrimaryProduct" ColumnName="Primary Product" DataSourceName="smess_creative.tbltrans_bookinginv_item_view" DataTypeServer="double(15,0)" DbType="Decimal" Direction="Input" ParameterName="@PrimaryProduct" Precision="15" ProviderType="Double" Scale="0" Size="0" SourceColumn="Primary Product" SourceColumnNullMapping="False" SourceVersion="Current">
                       </Parameter>
                     </Parameters>
                   </DbCommand>
