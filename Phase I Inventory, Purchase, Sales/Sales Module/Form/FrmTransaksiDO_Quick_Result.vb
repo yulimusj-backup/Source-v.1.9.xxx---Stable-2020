@@ -94,4 +94,12 @@ Public Class FrmTransaksiDO_Quick_Result
     Private Sub Button1_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles Button1.Click
         Me.Close()
     End Sub
+
+    Private Sub DgvItem_Sorted(ByVal sender As Object, ByVal e As System.EventArgs) Handles DgvItem.Sorted
+        Try
+            Me.objCD.SetNumber(Me.DgvItem)
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
+        End Try
+    End Sub
 End Class
