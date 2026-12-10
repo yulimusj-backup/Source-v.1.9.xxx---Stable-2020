@@ -2537,11 +2537,8 @@ Public Class FrmTransaksiDO_Quick
                     ij.vDirectlySave = Me.chkDirectSave.Checked
                     ij.vShowDialog = True
                     ij.ShowDialog()
+                    TransactionNo = ij.vDONo
                     If ij.vPrimaryDO <> -1 And String.IsNullOrEmpty(TransactionNo) = False Then
-                        'TransactionNoArray = TransactionNo.Split(";"c)
-                        'For Each No As String In TransactionNoArray
-
-                        'Next
                         rowResult = tblResult.NewtblResultRow
                         With rowResult
                             .Primary_DO = ij.vPrimaryDO
