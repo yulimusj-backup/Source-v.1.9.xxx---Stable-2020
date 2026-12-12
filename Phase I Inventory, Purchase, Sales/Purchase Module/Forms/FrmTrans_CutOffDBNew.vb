@@ -2239,7 +2239,7 @@ Back1:
                                  " And [tipe kartu] = " & AccModule.ClsTransaksiCreditNote.EnumTipeKartu.Supplier
                     ElseIf row_Supplier.Tipe_Transaksi_Asal = AccModule.ClsTransaksi_Kartu_APAR.EnumJenisTransaksiAsal.Credit_Note Then
                         Filter = "Primary = " & row_Supplier.Primary_Transaksi_Asal.ToString & _
-                                 " And [tipe transaksi] = " & AccModule.ClsTransaksiCreditNote.EnumTipeTransaksi.DEBIT_NOTE & _
+                                 " And [tipe transaksi] = " & AccModule.ClsTransaksiCreditNote.EnumTipeTransaksi.CREDIT_NOTE & _
                                  " And [tipe kartu] = " & AccModule.ClsTransaksiCreditNote.EnumTipeKartu.Supplier
                     End If
                     tblCD_Note.DefaultView.RowFilter = Nothing
@@ -2247,6 +2247,11 @@ Back1:
                     If tblCD_Note.DefaultView.Count > 0 Then
                         rowCD_Note = tblCD_Note.DefaultView(0).Row
                         _NoTransaksi = rowCD_Note.no_transksi
+                        If rowCD_Note.reason.ToUpper = "ONGKOS KIRIM" And rowCD_Note.tipe_transaksi = AccModule.ClsTransaksiCreditNote.EnumTipeTransaksi.CREDIT_NOTE Then
+                            _NoTransaksi = _NoTransaksi + "-CN"
+                        ElseIf rowCD_Note.reason.ToUpper = "ONGKOS KIRIM" And rowCD_Note.tipe_transaksi = AccModule.ClsTransaksiCreditNote.EnumTipeTransaksi.DEBIT_NOTE Then
+                            _NoTransaksi = _NoTransaksi + "-DN"
+                        End If
                         _TglTransaksi = rowCD_Note.tgl
                         _DueDate = rowCD_Note.due_date
                         _PrimaryAkunAP = rowCD_Note.primary_akun_ar
@@ -2435,7 +2440,7 @@ Back1:
                                  " And [tipe kartu] = " & AccModule.ClsTransaksiCreditNote.EnumTipeKartu.Customer
                     ElseIf row_Customer.Tipe_Transaksi_Asal = AccModule.ClsTransaksi_Kartu_APAR.EnumJenisTransaksiAsal.Credit_Note Then
                         Filter = "Primary = " & row_Customer.Primary_Transaksi_Asal.ToString & _
-                                 " And [tipe transaksi] = " & AccModule.ClsTransaksiCreditNote.EnumTipeTransaksi.DEBIT_NOTE & _
+                                 " And [tipe transaksi] = " & AccModule.ClsTransaksiCreditNote.EnumTipeTransaksi.CREDIT_NOTE & _
                                  " And [tipe kartu] = " & AccModule.ClsTransaksiCreditNote.EnumTipeKartu.Customer
                     End If
                     tblCD_Note.DefaultView.RowFilter = Nothing
@@ -2443,6 +2448,11 @@ Back1:
                     If tblCD_Note.DefaultView.Count > 0 Then
                         rowCD_Note = tblCD_Note.DefaultView(0).Row
                         _NoTransaksi = rowCD_Note.no_transksi
+                        If rowCD_Note.reason.ToUpper = "ONGKOS KIRIM" And rowCD_Note.tipe_transaksi = AccModule.ClsTransaksiCreditNote.EnumTipeTransaksi.CREDIT_NOTE Then
+                            _NoTransaksi = _NoTransaksi + "-CN"
+                        ElseIf rowCD_Note.reason.ToUpper = "ONGKOS KIRIM" And rowCD_Note.tipe_transaksi = AccModule.ClsTransaksiCreditNote.EnumTipeTransaksi.DEBIT_NOTE Then
+                            _NoTransaksi = _NoTransaksi + "-DN"
+                        End If
                         _TglTransaksi = rowCD_Note.tgl
                         _DueDate = rowCD_Note.due_date
                         _PrimaryAkunAR = rowCD_Note.primary_akun_ar
