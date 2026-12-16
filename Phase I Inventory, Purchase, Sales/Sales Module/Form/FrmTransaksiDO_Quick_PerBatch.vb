@@ -96,12 +96,17 @@ Public Class FrmTransaksiDO_Quick_PerBatch
         Dim JmlQty As Decimal = 0
         Dim JmlObjLama, JmlPOBBaru, JmlPOB, JmlDGVAll As Decimal
         Dim decimalPoint As Integer = 0
+        Dim adaNilai As Decimal = 0
         Try
             If Me.Dgv.Rows.Count = 0 Then
                 MsgBox("There is no stock for this product.", MsgBoxStyle.Information, "Information")
                 Return False
             End If
-            If CDec(Me.Dgv.Item(Me.ColQtyIn.Index, 0).Value) = 0 Then
+            For Each rowdgv As DataGridViewRow In Me.Dgv.Rows
+                adaNilai += CDec(rowdgv.Cells(Me.ColQtyIn.Index).Value)
+            Next
+
+            If adaNilai = 0 Then
                 MsgBox("Please enter qty in minimum 1 item.", MsgBoxStyle.Information, "Information")
                 Exit Function
             End If

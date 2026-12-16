@@ -191,7 +191,7 @@ vPrimaryProduct As Double = -1) As Boolean
                 DTA.FillBy_PrimaryProduct(TBL, vPrimaryProduct)
             End If
             vDGV.DataSource = TBL.DefaultView
-            vDGV.Columns(1).DefaultCellStyle.Format = "dd MMM yyyy"
+            vDGV.Columns(4).DefaultCellStyle.Format = "dd MMM yyyy"
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
         Finally
