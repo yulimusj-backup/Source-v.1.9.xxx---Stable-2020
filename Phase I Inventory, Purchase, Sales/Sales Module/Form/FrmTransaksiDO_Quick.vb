@@ -2520,11 +2520,11 @@ Public Class FrmTransaksiDO_Quick
                                 .Cells(ij.ColPrimaryUnitsMulti.Index).Value = Me.RowSimpan.Primary_Multi_Unit
                                 .Cells(ij.ColRemarks.Index).Value = Me.RowSimpan.Remarks
                             End With
-                            If TransactionNo.Contains(.Result_No) = False Then
+                            If TransactionNo.Contains(.Transaction_No) = False Then
                                 If String.IsNullOrEmpty(TransactionNo) Then
-                                    TransactionNo = .Result_No
+                                    TransactionNo = .Transaction_No
                                 Else
-                                    TransactionNo = TransactionNo & ";" & .Result_No
+                                    TransactionNo = TransactionNo & ", " & .Transaction_No
                                 End If
                             End If
                         End With
@@ -2537,7 +2537,7 @@ Public Class FrmTransaksiDO_Quick
                     ij.vDirectlySave = Me.chkDirectSave.Checked
                     ij.vShowDialog = True
                     ij.ShowDialog()
-                    TransactionNo = ij.vDONo
+                    'TransactionNo = ij.vDONo
                     If ij.vPrimaryDO <> -1 And String.IsNullOrEmpty(TransactionNo) = False Then
                         rowResult = tblResult.NewtblResultRow
                         With rowResult
