@@ -417,6 +417,7 @@ Partial Class FrmMain
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
+        Me.CutOffToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
         Me.MenuStrip1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -2523,7 +2524,7 @@ Partial Class FrmMain
         '
         'ToolsToolStripMenuItem
         '
-        Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AccountingStartUpSettingToolStripMenuItem, Me.FrmTransaksiStockInAdj_SetAmount1, Me.CheckForUpdateToolStripMenuItem, Me.FrmMasterCompanyData1, Me.FrmMasterDefaultValues1, Me.FrmMasterUser_Otorisasi1, Me.FrmEmailSettings1, Me.FrmSettingAP_AR1, Me.FrmTransaksiMonitor, Me.FrmPersonalSetting1, Me.FrmTransaksiPO2, Me.FrmMasterNumbering1, Me.FrmTransaksiSalesInvoiceSettingPajak1, Me.FrmMasterTaxAddInfoReference1, Me.FrmMasterTaxFacilityStampReference1, Me.FrmTransactionQueue1, Me.ToolStripSeparator17, Me.FrmTrans_TaxBeginningBalance11, Me.LoanBeginningBalanceToolStripMenuItem, Me.UpdateUtilityToolStripMenuItem})
+        Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AccountingStartUpSettingToolStripMenuItem, Me.FrmTransaksiStockInAdj_SetAmount1, Me.CheckForUpdateToolStripMenuItem, Me.FrmMasterCompanyData1, Me.FrmMasterDefaultValues1, Me.FrmMasterUser_Otorisasi1, Me.FrmEmailSettings1, Me.FrmSettingAP_AR1, Me.FrmTransaksiMonitor, Me.FrmPersonalSetting1, Me.FrmTransaksiPO2, Me.FrmMasterNumbering1, Me.FrmTransaksiSalesInvoiceSettingPajak1, Me.FrmMasterTaxAddInfoReference1, Me.FrmMasterTaxFacilityStampReference1, Me.FrmTransactionQueue1, Me.ToolStripSeparator17, Me.FrmTrans_TaxBeginningBalance11, Me.LoanBeginningBalanceToolStripMenuItem, Me.UpdateUtilityToolStripMenuItem, Me.CutOffToolStripMenuItem})
         Me.ToolsToolStripMenuItem.Name = "ToolsToolStripMenuItem"
         Me.ToolsToolStripMenuItem.Size = New System.Drawing.Size(100, 20)
         Me.ToolsToolStripMenuItem.Text = "Tools && Setting"
@@ -2812,6 +2813,12 @@ Partial Class FrmMain
         'Timer1
         '
         Me.Timer1.Interval = 120000
+        '
+        'CutOffToolStripMenuItem
+        '
+        Me.CutOffToolStripMenuItem.Name = "CutOffToolStripMenuItem"
+        Me.CutOffToolStripMenuItem.Size = New System.Drawing.Size(292, 22)
+        Me.CutOffToolStripMenuItem.Text = "Cut Off"
         '
         'FrmMain
         '
@@ -3229,4 +3236,5 @@ Partial Class FrmMain
     Friend WithEvents FrmTransaksiImport_CreditNote1 As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents FrmTransaksiImport_DebitNote1 As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents FrmTrans_CutOffDBNew1 As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents CutOffToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
 End Class

@@ -16604,6 +16604,32 @@ Partial Public Class DseTrans_CutOffDB
         
         Private columnExchange_Rate As Global.System.Data.DataColumn
         
+        Private columnidentifier_address_ship_to As Global.System.Data.DataColumn
+        
+        Private columnprimary_customer_ship_to As Global.System.Data.DataColumn
+        
+        Private columnidentifier_address_customer_ship_to As Global.System.Data.DataColumn
+        
+        Private columnDPPNilaiLain As Global.System.Data.DataColumn
+        
+        Private columnneed_dp As Global.System.Data.DataColumn
+        
+        Private columndp_percent As Global.System.Data.DataColumn
+        
+        Private columndp_amount As Global.System.Data.DataColumn
+        
+        Private columndp_from_percent As Global.System.Data.DataColumn
+        
+        Private columnUsed_Global_Discount As Global.System.Data.DataColumn
+        
+        Private columnGlobal_Discount_String As Global.System.Data.DataColumn
+        
+        Private columnGlobal_Discount_Percent As Global.System.Data.DataColumn
+        
+        Private columnIs_Global_Discount_Multi As Global.System.Data.DataColumn
+        
+        Private columnCust_PO_Date As Global.System.Data.DataColumn
+        
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
         Public Sub New()
             MyBase.New
@@ -16874,6 +16900,97 @@ Partial Public Class DseTrans_CutOffDB
             End Get
         End Property
         
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property identifier_address_ship_toColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnidentifier_address_ship_to
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property primary_customer_ship_toColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnprimary_customer_ship_to
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property identifier_address_customer_ship_toColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnidentifier_address_customer_ship_to
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property DPPNilaiLainColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnDPPNilaiLain
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property need_dpColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnneed_dp
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property dp_percentColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columndp_percent
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property dp_amountColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columndp_amount
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property dp_from_percentColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columndp_from_percent
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property Used_Global_DiscountColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnUsed_Global_Discount
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property Global_Discount_StringColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnGlobal_Discount_String
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property Global_Discount_PercentColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnGlobal_Discount_Percent
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property Is_Global_Discount_MultiColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnIs_Global_Discount_Multi
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public ReadOnly Property Cust_PO_DateColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnCust_PO_Date
+            End Get
+        End Property
+        
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.ComponentModel.Browsable(false)>  _
         Public ReadOnly Property Count() As Integer
@@ -16937,12 +17054,30 @@ Partial Public Class DseTrans_CutOffDB
                     ByVal Timestamp As Date,  _
                     ByVal Primary_Quick_Invoice As Double,  _
                     ByVal primary_sales_person As Double,  _
-                    ByVal Exchange_Rate As Decimal) As tbltrans_soRow
+                    ByVal Exchange_Rate As Decimal,  _
+                    ByVal identifier_address_ship_to As String,  _
+                    ByVal primary_customer_ship_to As Double,  _
+                    ByVal identifier_address_customer_ship_to As String,  _
+                    ByVal DPPNilaiLain As Decimal,  _
+                    ByVal need_dp As Integer,  _
+                    ByVal dp_percent As Decimal,  _
+                    ByVal dp_amount As Decimal,  _
+                    ByVal dp_from_percent As Integer,  _
+                    ByVal Used_Global_Discount As Boolean,  _
+                    ByVal Global_Discount_String As String,  _
+                    ByVal Global_Discount_Percent As Decimal,  _
+                    ByVal Is_Global_Discount_Multi As Integer,  _
+                    ByVal Cust_PO_Date As Date) As tbltrans_soRow
             Dim rowtbltrans_soRow As tbltrans_soRow = CType(Me.NewRow,tbltrans_soRow)
-            Dim columnValuesArray() As Object = New Object() {Primary, Primary_Customer, No_Transaksi, Urutan, Tanggal_Transaksi, Indentifier_Alamat_Customer, Contact_Person, Cust_Phone_No, Payment_Term, Ship_Via, Payment_Due, Reference_Payment_Due, Primary_Currency, Sub_Total, Use_Tax, Tax, Tax_Amount, Total, Order_By, Cust_PO_No, Jenis_Faktur_Pajak, Price_Condition, Price_Condtion_Sama, Discount_Sama, Reference_Discount, Remarks, Created_By, Created_Date, Modified_By, Modified_Date, Timestamp, Primary_Quick_Invoice, primary_sales_person, Exchange_Rate}
+            Dim columnValuesArray() As Object = New Object() {Primary, Primary_Customer, No_Transaksi, Urutan, Tanggal_Transaksi, Indentifier_Alamat_Customer, Contact_Person, Cust_Phone_No, Payment_Term, Ship_Via, Payment_Due, Reference_Payment_Due, Primary_Currency, Sub_Total, Use_Tax, Tax, Tax_Amount, Total, Order_By, Cust_PO_No, Jenis_Faktur_Pajak, Price_Condition, Price_Condtion_Sama, Discount_Sama, Reference_Discount, Remarks, Created_By, Created_Date, Modified_By, Modified_Date, Timestamp, Primary_Quick_Invoice, primary_sales_person, Exchange_Rate, identifier_address_ship_to, primary_customer_ship_to, identifier_address_customer_ship_to, DPPNilaiLain, need_dp, dp_percent, dp_amount, dp_from_percent, Used_Global_Discount, Global_Discount_String, Global_Discount_Percent, Is_Global_Discount_Multi, Cust_PO_Date}
             rowtbltrans_soRow.ItemArray = columnValuesArray
             Me.Rows.Add(rowtbltrans_soRow)
             Return rowtbltrans_soRow
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Function FindByPrimary(ByVal Primary As Double) As tbltrans_soRow
+            Return CType(Me.Rows.Find(New Object() {Primary}),tbltrans_soRow)
         End Function
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
@@ -16998,6 +17133,19 @@ Partial Public Class DseTrans_CutOffDB
             Me.columnPrimary_Quick_Invoice = MyBase.Columns("Primary Quick Invoice")
             Me.columnprimary_sales_person = MyBase.Columns("primary sales person")
             Me.columnExchange_Rate = MyBase.Columns("Exchange Rate")
+            Me.columnidentifier_address_ship_to = MyBase.Columns("identifier address ship to")
+            Me.columnprimary_customer_ship_to = MyBase.Columns("primary customer ship to")
+            Me.columnidentifier_address_customer_ship_to = MyBase.Columns("identifier address customer ship to")
+            Me.columnDPPNilaiLain = MyBase.Columns("DPPNilaiLain")
+            Me.columnneed_dp = MyBase.Columns("need dp")
+            Me.columndp_percent = MyBase.Columns("dp percent")
+            Me.columndp_amount = MyBase.Columns("dp amount")
+            Me.columndp_from_percent = MyBase.Columns("dp from percent")
+            Me.columnUsed_Global_Discount = MyBase.Columns("Used Global Discount")
+            Me.columnGlobal_Discount_String = MyBase.Columns("Global Discount String")
+            Me.columnGlobal_Discount_Percent = MyBase.Columns("Global Discount Percent")
+            Me.columnIs_Global_Discount_Multi = MyBase.Columns("Is Global Discount Multi")
+            Me.columnCust_PO_Date = MyBase.Columns("Cust PO Date")
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
@@ -17070,7 +17218,35 @@ Partial Public Class DseTrans_CutOffDB
             MyBase.Columns.Add(Me.columnprimary_sales_person)
             Me.columnExchange_Rate = New Global.System.Data.DataColumn("Exchange Rate", GetType(Decimal), Nothing, Global.System.Data.MappingType.Element)
             MyBase.Columns.Add(Me.columnExchange_Rate)
+            Me.columnidentifier_address_ship_to = New Global.System.Data.DataColumn("identifier address ship to", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnidentifier_address_ship_to)
+            Me.columnprimary_customer_ship_to = New Global.System.Data.DataColumn("primary customer ship to", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnprimary_customer_ship_to)
+            Me.columnidentifier_address_customer_ship_to = New Global.System.Data.DataColumn("identifier address customer ship to", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnidentifier_address_customer_ship_to)
+            Me.columnDPPNilaiLain = New Global.System.Data.DataColumn("DPPNilaiLain", GetType(Decimal), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnDPPNilaiLain)
+            Me.columnneed_dp = New Global.System.Data.DataColumn("need dp", GetType(Integer), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnneed_dp)
+            Me.columndp_percent = New Global.System.Data.DataColumn("dp percent", GetType(Decimal), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columndp_percent)
+            Me.columndp_amount = New Global.System.Data.DataColumn("dp amount", GetType(Decimal), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columndp_amount)
+            Me.columndp_from_percent = New Global.System.Data.DataColumn("dp from percent", GetType(Integer), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columndp_from_percent)
+            Me.columnUsed_Global_Discount = New Global.System.Data.DataColumn("Used Global Discount", GetType(Boolean), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnUsed_Global_Discount)
+            Me.columnGlobal_Discount_String = New Global.System.Data.DataColumn("Global Discount String", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnGlobal_Discount_String)
+            Me.columnGlobal_Discount_Percent = New Global.System.Data.DataColumn("Global Discount Percent", GetType(Decimal), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnGlobal_Discount_Percent)
+            Me.columnIs_Global_Discount_Multi = New Global.System.Data.DataColumn("Is Global Discount Multi", GetType(Integer), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnIs_Global_Discount_Multi)
+            Me.columnCust_PO_Date = New Global.System.Data.DataColumn("Cust PO Date", GetType(Date), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnCust_PO_Date)
+            Me.Constraints.Add(New Global.System.Data.UniqueConstraint("Constraint1", New Global.System.Data.DataColumn() {Me.columnPrimary}, true))
             Me.columnPrimary.AllowDBNull = false
+            Me.columnPrimary.Unique = true
             Me.columnPrimary_Customer.AllowDBNull = false
             Me.columnNo_Transaksi.AllowDBNull = false
             Me.columnNo_Transaksi.MaxLength = 50
@@ -17114,6 +17290,22 @@ Partial Public Class DseTrans_CutOffDB
             Me.columnPrimary_Quick_Invoice.AllowDBNull = false
             Me.columnprimary_sales_person.AllowDBNull = false
             Me.columnExchange_Rate.AllowDBNull = false
+            Me.columnidentifier_address_ship_to.AllowDBNull = false
+            Me.columnidentifier_address_ship_to.MaxLength = 20
+            Me.columnprimary_customer_ship_to.AllowDBNull = false
+            Me.columnidentifier_address_customer_ship_to.AllowDBNull = false
+            Me.columnidentifier_address_customer_ship_to.MaxLength = 20
+            Me.columnDPPNilaiLain.AllowDBNull = false
+            Me.columnneed_dp.AllowDBNull = false
+            Me.columndp_percent.AllowDBNull = false
+            Me.columndp_amount.AllowDBNull = false
+            Me.columndp_from_percent.AllowDBNull = false
+            Me.columnUsed_Global_Discount.AllowDBNull = false
+            Me.columnGlobal_Discount_String.AllowDBNull = false
+            Me.columnGlobal_Discount_String.MaxLength = 250
+            Me.columnGlobal_Discount_Percent.AllowDBNull = false
+            Me.columnIs_Global_Discount_Multi.AllowDBNull = false
+            Me.columnCust_PO_Date.AllowDBNull = false
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
@@ -30173,6 +30365,136 @@ Partial Public Class DseTrans_CutOffDB
             End Get
             Set
                 Me(Me.tabletbltrans_so.Exchange_RateColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property identifier_address_ship_to() As String
+            Get
+                Return CType(Me(Me.tabletbltrans_so.identifier_address_ship_toColumn),String)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.identifier_address_ship_toColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property primary_customer_ship_to() As Double
+            Get
+                Return CType(Me(Me.tabletbltrans_so.primary_customer_ship_toColumn),Double)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.primary_customer_ship_toColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property identifier_address_customer_ship_to() As String
+            Get
+                Return CType(Me(Me.tabletbltrans_so.identifier_address_customer_ship_toColumn),String)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.identifier_address_customer_ship_toColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property DPPNilaiLain() As Decimal
+            Get
+                Return CType(Me(Me.tabletbltrans_so.DPPNilaiLainColumn),Decimal)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.DPPNilaiLainColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property need_dp() As Integer
+            Get
+                Return CType(Me(Me.tabletbltrans_so.need_dpColumn),Integer)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.need_dpColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property dp_percent() As Decimal
+            Get
+                Return CType(Me(Me.tabletbltrans_so.dp_percentColumn),Decimal)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.dp_percentColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property dp_amount() As Decimal
+            Get
+                Return CType(Me(Me.tabletbltrans_so.dp_amountColumn),Decimal)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.dp_amountColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property dp_from_percent() As Integer
+            Get
+                Return CType(Me(Me.tabletbltrans_so.dp_from_percentColumn),Integer)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.dp_from_percentColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property Used_Global_Discount() As Boolean
+            Get
+                Return CType(Me(Me.tabletbltrans_so.Used_Global_DiscountColumn),Boolean)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.Used_Global_DiscountColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property Global_Discount_String() As String
+            Get
+                Return CType(Me(Me.tabletbltrans_so.Global_Discount_StringColumn),String)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.Global_Discount_StringColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property Global_Discount_Percent() As Decimal
+            Get
+                Return CType(Me(Me.tabletbltrans_so.Global_Discount_PercentColumn),Decimal)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.Global_Discount_PercentColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property Is_Global_Discount_Multi() As Integer
+            Get
+                Return CType(Me(Me.tabletbltrans_so.Is_Global_Discount_MultiColumn),Integer)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.Is_Global_Discount_MultiColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>  _
+        Public Property Cust_PO_Date() As Date
+            Get
+                Return CType(Me(Me.tabletbltrans_so.Cust_PO_DateColumn),Date)
+            End Get
+            Set
+                Me(Me.tabletbltrans_so.Cust_PO_DateColumn) = value
             End Set
         End Property
     End Class
@@ -57920,6 +58242,19 @@ Namespace DseTrans_CutOffDBTableAdapters
             tableMapping.ColumnMappings.Add("Primary Quick Invoice", "Primary Quick Invoice")
             tableMapping.ColumnMappings.Add("primary sales person", "primary sales person")
             tableMapping.ColumnMappings.Add("Exchange Rate", "Exchange Rate")
+            tableMapping.ColumnMappings.Add("identifier address ship to", "identifier address ship to")
+            tableMapping.ColumnMappings.Add("primary customer ship to", "primary customer ship to")
+            tableMapping.ColumnMappings.Add("identifier address customer ship to", "identifier address customer ship to")
+            tableMapping.ColumnMappings.Add("DPPNilaiLain", "DPPNilaiLain")
+            tableMapping.ColumnMappings.Add("need dp", "need dp")
+            tableMapping.ColumnMappings.Add("dp percent", "dp percent")
+            tableMapping.ColumnMappings.Add("dp amount", "dp amount")
+            tableMapping.ColumnMappings.Add("dp from percent", "dp from percent")
+            tableMapping.ColumnMappings.Add("Used Global Discount", "Used Global Discount")
+            tableMapping.ColumnMappings.Add("Global Discount String", "Global Discount String")
+            tableMapping.ColumnMappings.Add("Global Discount Percent", "Global Discount Percent")
+            tableMapping.ColumnMappings.Add("Is Global Discount Multi", "Is Global Discount Multi")
+            tableMapping.ColumnMappings.Add("Cust PO Date", "Cust PO Date")
             Me._adapter.TableMappings.Add(tableMapping)
         End Sub
         
@@ -57934,27 +58269,35 @@ Namespace DseTrans_CutOffDBTableAdapters
             Me._commandCollection = New Global.MySql.Data.MySqlClient.MySqlCommand(2) {}
             Me._commandCollection(0) = New Global.MySql.Data.MySqlClient.MySqlCommand
             Me._commandCollection(0).Connection = Me.Connection
-            Me._commandCollection(0).CommandText = "SELECT `Primary`, `Primary Customer`, `No Transaksi`, Urutan, `Tanggal Transaksi`"& _ 
-                ", `Indentifier Alamat Customer`, `Contact Person`, `Cust Phone No`, `Payment Ter"& _ 
-                "m`, `Ship Via`, `Payment Due`, `Reference Payment Due`, "&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"                  `Pri"& _ 
-                "mary Currency`, `Sub Total`, `Use Tax`, Tax, `Tax Amount`, Total, `Order By`, `C"& _ 
-                "ust PO No`, `Jenis Faktur Pajak`, `Price Condition`, `Price Condtion Sama`, `Dis"& _ 
-                "count Sama`, `Reference Discount`, Remarks, `Created By`, "&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"                  `C"& _ 
-                "reated Date`, `Modified By`, `Modified Date`, `Timestamp`, `Primary Quick Invoic"& _ 
-                "e`, `primary sales person`, `Exchange Rate`"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"FROM     tbltrans_so"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"ORDER BY `Pri"& _ 
-                "mary`"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)
+            Me._commandCollection(0).CommandText = "SELECT        `Primary`, `Primary Customer`, `No Transaksi`, Urutan, `Tanggal Tra"& _ 
+                "nsaksi`, `Indentifier Alamat Customer`, `Contact Person`, `Cust Phone No`, `Paym"& _ 
+                "ent Term`, `Ship Via`, `Payment Due`, `Reference Payment Due`, "&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"               "& _ 
+                "          `Primary Currency`, `Sub Total`, `Use Tax`, Tax, `Tax Amount`, Total, "& _ 
+                "`Order By`, `Cust PO No`, `Jenis Faktur Pajak`, `Price Condition`, `Price Condti"& _ 
+                "on Sama`, `Discount Sama`, `Reference Discount`, Remarks, `Created By`, "&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"      "& _ 
+                "                   `Created Date`, `Modified By`, `Modified Date`, `Timestamp`, "& _ 
+                "`Primary Quick Invoice`, `primary sales person`, `Exchange Rate`, `identifier ad"& _ 
+                "dress ship to`, `primary customer ship to`, `identifier address customer ship to"& _ 
+                "`, "&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"                         DPPNilaiLain, `need dp`, `dp percent`, `dp amount`"& _ 
+                ", `dp from percent`, `Used Global Discount`, `Global Discount String`, `Global D"& _ 
+                "iscount Percent`, `Is Global Discount Multi`, `Cust PO Date`"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"FROM            tb"& _ 
+                "ltrans_so"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"ORDER BY `Primary`"
             Me._commandCollection(0).CommandType = Global.System.Data.CommandType.Text
             Me._commandCollection(1) = New Global.MySql.Data.MySqlClient.MySqlCommand
             Me._commandCollection(1).Connection = Me.Connection
-            Me._commandCollection(1).CommandText = "SELECT `Contact Person`, `Created By`, `Created Date`, `Cust PO No`, `Cust Phone "& _ 
-                "No`, `Discount Sama`, `Exchange Rate`, `Indentifier Alamat Customer`, `Jenis Fak"& _ 
-                "tur Pajak`, `Modified By`, `Modified Date`, `No Transaksi`, `Order By`, `Payment"& _ 
-                " Due`, `Payment Term`, `Price Condition`, `Price Condtion Sama`, `Primary`, `Pri"& _ 
-                "mary Currency`, `Primary Customer`, `Primary Quick Invoice`, `Reference Discount"& _ 
-                "`, `Reference Payment Due`, Remarks, `Ship Via`, `Sub Total`, `Tanggal Transaksi"& _ 
-                "`, Tax, `Tax Amount`, `Timestamp`, Total, Urutan, `Use Tax`, `primary sales pers"& _ 
-                "on` FROM tbltrans_so WHERE (`Tanggal Transaksi` > @PeriodCutOff) ORDER BY `Prima"& _ 
-                "ry`"
+            Me._commandCollection(1).CommandText = "SELECT        `Contact Person`, `Created By`, `Created Date`, `Cust PO No`, `Cust"& _ 
+                " Phone No`, `Discount Sama`, `Exchange Rate`, `Indentifier Alamat Customer`, `Je"& _ 
+                "nis Faktur Pajak`, `Modified By`, `Modified Date`, `No Transaksi`, `Order By`, "&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"                         `Payment Due`, `Payment Term`, `Price Condition`, `Pri"& _ 
+                "ce Condtion Sama`, `Primary`, `Primary Currency`, `Primary Customer`, `Primary Q"& _ 
+                "uick Invoice`, `Reference Discount`, `Reference Payment Due`, Remarks, `Ship Via"& _ 
+                "`, "&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"                         `Sub Total`, `Tanggal Transaksi`, Tax, `Tax Amount"& _ 
+                "`, `Timestamp`, Total, Urutan, `Use Tax`, `primary sales person`, `Cust PO Date`"& _ 
+                ", `identifier address ship to`, `primary customer ship to`, `identifier address "& _ 
+                "customer ship to`, "&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"                         `need dp`, `dp percent`, `dp amoun"& _ 
+                "t`, `dp from percent`, `Used Global Discount`, `Global Discount Percent`, `Globa"& _ 
+                "l Discount String`, `Is Global Discount Multi`, DPPNilaiLain"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"FROM            tb"& _ 
+                "ltrans_so"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"WHERE        (`Tanggal Transaksi` > @PeriodCutOff)"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"ORDER BY `Primary"& _ 
+                "`"
             Me._commandCollection(1).CommandType = Global.System.Data.CommandType.Text
             Dim param As Global.MySql.Data.MySqlClient.MySqlParameter = New Global.MySql.Data.MySqlClient.MySqlParameter
             param.ParameterName = "@PeriodCutOff"
@@ -57965,15 +58308,19 @@ Namespace DseTrans_CutOffDBTableAdapters
             Me._commandCollection(1).Parameters.Add(param)
             Me._commandCollection(2) = New Global.MySql.Data.MySqlClient.MySqlCommand
             Me._commandCollection(2).Connection = Me.Connection
-            Me._commandCollection(2).CommandText = "SELECT `Contact Person`, `Created By`, `Created Date`, `Cust PO No`, `Cust Phone "& _ 
-                "No`, `Discount Sama`, `Exchange Rate`, `Indentifier Alamat Customer`, `Jenis Fak"& _ 
-                "tur Pajak`, `Modified By`, `Modified Date`, `No Transaksi`, `Order By`, `Payment"& _ 
-                " Due`, `Payment Term`, `Price Condition`, `Price Condtion Sama`, `Primary`, `Pri"& _ 
-                "mary Currency`, `Primary Customer`, `Primary Quick Invoice`, `Reference Discount"& _ 
-                "`, `Reference Payment Due`, Remarks, `Ship Via`, `Sub Total`, `Tanggal Transaksi"& _ 
-                "`, Tax, `Tax Amount`, `Timestamp`, Total, Urutan, `Use Tax`, `primary sales pers"& _ 
-                "on` FROM tbltrans_so WHERE (`Tanggal Transaksi` <= @PeriodCutOff) ORDER BY `Prim"& _ 
-                "ary`"
+            Me._commandCollection(2).CommandText = "SELECT        `Contact Person`, `Created By`, `Created Date`, `Cust PO No`, `Cust"& _ 
+                " Phone No`, `Discount Sama`, `Exchange Rate`, `Indentifier Alamat Customer`, `Je"& _ 
+                "nis Faktur Pajak`, `Modified By`, `Modified Date`, `No Transaksi`, `Order By`, "&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"                         `Payment Due`, `Payment Term`, `Price Condition`, `Pri"& _ 
+                "ce Condtion Sama`, `Primary`, `Primary Currency`, `Primary Customer`, `Primary Q"& _ 
+                "uick Invoice`, `Reference Discount`, `Reference Payment Due`, Remarks, `Ship Via"& _ 
+                "`, "&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"                         `Sub Total`, `Tanggal Transaksi`, Tax, `Tax Amount"& _ 
+                "`, `Timestamp`, Total, Urutan, `Use Tax`, `primary sales person`, DPPNilaiLain, "& _ 
+                "`Cust PO Date`, `identifier address ship to`, `primary customer ship to`, "&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"    "& _ 
+                "                     `identifier address customer ship to`, `need dp`, `dp perce"& _ 
+                "nt`, `dp amount`, `dp from percent`, `Used Global Discount`, `Global Discount Pe"& _ 
+                "rcent`, `Global Discount String`, `Is Global Discount Multi`"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"FROM            tb"& _ 
+                "ltrans_so"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"WHERE        (`Tanggal Transaksi` <= @PeriodCutOff)"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"ORDER BY `Primar"& _ 
+                "y`"
             Me._commandCollection(2).CommandType = Global.System.Data.CommandType.Text
             param = New Global.MySql.Data.MySqlClient.MySqlParameter
             param.ParameterName = "@PeriodCutOff"

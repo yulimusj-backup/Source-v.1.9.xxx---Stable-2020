@@ -3897,6 +3897,7 @@ Public Class FrmTransaksiStockInAdj
                 rowDgv.Cells(Me.ColPrimaryPdO.Index).Value = -1
                 rowDgv.Cells(Me.ColRemark.Index).Value = ""
                 rowDgv.Cells(Me.ColSuppDONo.Index).Value = ""
+                rowDgv.Cells(Me.ColUnitCost.Index).Value = Me.ObjCD.DigitGrouping(.Item("Amount Final") / .QtyDec, 0)
             End With
 
             'Simpan StockIn

@@ -2544,10 +2544,11 @@ Back1:
             costingTipe = Me.objSetting.GetSettingValue(Core_Module.ClsTransaksiSetting.EnumTipeTransaksi.Jurnal, Core_Module.ClsTransaksiSetting.EnumNamaParameter.CostingMethod)
             frmLaporanStockDetail2_.FromCutOff_BeginingBalance(TBLCetak, Me.EndDateCutOff)
             dtaAmount.Connection.ConnectionString = Me.SumberConstring
-            dtaAmount.Fill(tblAmount, Me.ObjCD.GetFirstDateofTheMonth(Me.EndDateCutOff), Purchase_Module.ClsTransaksiMonthlyClosingItem.EnumTipeItemDetail.EndingBalanceItem)
-
+            dtaAmount.Fill(tblAmount, Me.ObjCD.GetFirstDateofTheMonth(Me.EndDateCutOff).AddMonths(-1), Purchase_Module.ClsTransaksiMonthlyClosingItem.EnumTipeItemDetail.EndingBalanceItem)
+            '2026-12-18 hilangkan add months -1 diatas
             If Not TBLCetak.Columns.Contains("Amount Final") Then
                 TBLCetak.Columns.Add("Amount Final", System.Type.GetType("System.Decimal")).DefaultValue = 0
+                TBLCetak.Columns.Add("Total Amount", System.Type.GetType("System.Decimal")).DefaultValue = 0
             End If
 
             ''isi amount, ambil dari purchase_closing_item_detail

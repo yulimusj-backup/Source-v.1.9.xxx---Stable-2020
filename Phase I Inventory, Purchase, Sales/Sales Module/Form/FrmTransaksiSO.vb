@@ -6041,6 +6041,14 @@ replaceFromQuotation:
                     Me.TxtExchangeRate.Text = Me.ObjCD.DigitGrouping(.Item("Exchange Rate"), Core_Module.DefPrecExchangeRate)
                     Me.TxtPrimarySalesP.Text = .Item("primary sales person")
                     Me.txtCustomerPONo.Text = vRowSo.Item("Cust PO No")
+                    Me.dtpPOdate.Value = vRowSo.Item("Cust PO Date") '2026-12-18 Tambahan untuk cut Off
+                    Me.TxtIdentifierAddressShipTo.Text = vRowSo.Item("identifier address ship to")
+                    Me.TxtPrimaryCustomerShipTo.Text = vRowSo.Item("primary customer ship to")
+                    Me.TxtIdentifierAddressCustomerShipTo.Text = vRowSo.Item("identifier address customer ship to")
+                    Me.chkUseDP.Checked = vRowSo.Item("need dp")
+                    Me.TxtDPFromPercent.Text = vRowSo.Item("dp from percent")
+                    Me.TxtDPPercent.Text = vRowSo.Item("dp percent")
+                    Me.TxtDPAmount.Text = vRowSo.Item("dp amount")
                 End With
 
                 'isikan item
